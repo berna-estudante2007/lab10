@@ -1,4 +1,3 @@
-
 'use client'
 
 import useSWR from 'swr'
@@ -6,6 +5,8 @@ import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { Product } from '@/models/interfaces'
 import ProdutoDetalhe from '@/components/ProdutoDetalhe'
+
+export const instant = false
 
 const fetcher = (url: string) => fetch(url).then(res => res.json())
 
@@ -27,7 +28,6 @@ export default function PaginaProduto() {
 
     return (
         <section>
-
             <h1 className="text-2xl font-bold">
                 Detalhes do produto
             </h1>
@@ -40,7 +40,6 @@ export default function PaginaProduto() {
             >
                 Voltar aos produtos
             </Link>
-
         </section>
     )
 }
