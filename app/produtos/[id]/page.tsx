@@ -1,17 +1,15 @@
 'use client'
 
+import { Suspense } from 'react'
 import useSWR from 'swr'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import { Product } from '@/models/interfaces'
 import ProdutoDetalhe from '@/components/ProdutoDetalhe'
 
-export const instant = false
-
 const fetcher = (url: string) => fetch(url).then(res => res.json())
 
-export default function PaginaProduto() {
-
+function ConteudoProduto() {
     const params = useParams<{ id: string }>()
     const id = params.id
 
@@ -41,5 +39,13 @@ export default function PaginaProduto() {
                 Voltar aos produtos
             </Link>
         </section>
+    )
+}
+
+export default function PaginaProduto() {
+    return (
+        <Suspense fallback={<p>A carregar produto...</p>}>
+            <ConteudoProduto />
+        </Suspense>
     )
 }
