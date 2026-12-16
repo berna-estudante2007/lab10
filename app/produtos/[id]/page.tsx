@@ -11,17 +11,14 @@ const fetcher = (url: string) => fetch(url).then(res => res.json())
 
 export default function PaginaProduto() {
 
-    // 1. Obter o ID do produto através do URL
-    const params = useParams()
+    const params = useParams<{ id: string }>()
     const id = params.id
 
-    // 2. Obter informação do produto através da API
     const { data, error, isLoading } = useSWR<Product>(
-        `https://deisishop.pw.deisi.ulusofona.pt/products/${id}`,
+        id ? `https://deisishop.pw.deisi.ulusofona.pt/products/${id}` : null,
         fetcher
     )
 
-    // 3. Estados de carregamento
     if (isLoading) return <p>A carregar produto...</p>
 
     if (error) return <p>Erro ao carregar produto</p>
@@ -35,10 +32,8 @@ export default function PaginaProduto() {
                 Detalhes do produto
             </h1>
 
-            {/* Apresentar os detalhes */}
             <ProdutoDetalhe produto={data} />
 
-            {/* Voltar à lista */}
             <Link
                 href="/"
                 className="bg-blue-500 text-white p-2 rounded-lg"
